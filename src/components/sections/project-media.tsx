@@ -9,11 +9,12 @@ interface ProjectMediaProps {
 
 /**
  * Renders a project's screenshot with next/image, or a designed, on-brand
- * fallback (never a bare gray letter) when no asset is available yet.
+ * fallback (never a bare gray letter) when no asset is available yet. With a
+ * live site, the screenshot also opens it in a new tab.
  */
 export function ProjectMedia({ project, sizes }: ProjectMediaProps) {
   if (project.image) {
-    return (
+    const image = (
       <Image
         src={project.image}
         alt={project.imageAlt ?? project.title}
@@ -21,6 +22,24 @@ export function ProjectMedia({ project, sizes }: ProjectMediaProps) {
         sizes={sizes}
         className="object-cover object-top"
       />
+    );
+    if (!project.live) return image;
+
+    // The title already links to the live site for keyboard and screen-reader
+    // users, so this pointer-only duplicate stays out of the tab order and the
+    // accessibility tree; the image's alt text is still read from the <img>.
+    return (
+      <>
+        {image}
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0 z-10"
+        />
+      </>
     );
   }
 
