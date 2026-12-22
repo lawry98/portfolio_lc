@@ -30,6 +30,7 @@ export const projects: Project[] = [
     imageAlt:
       "A generated briefing for the 2026 Singapore Grand Prix: round 17 at Marina Bay beside a red outline of the circuit, then the start of the briefing text.",
     github: "https://github.com/lawry98/f1-application",
+    live: "https://f1-race-briefing.vercel.app",
     featured: true,
   },
   {
