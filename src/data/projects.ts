@@ -26,9 +26,9 @@ export const projects: Project[] = [
       "Streams the briefing token by token over SSE",
       "OpenF1/FastF1, OpenWeather, Tavily news",
     ],
-    image: "/projects/f1-briefing-agent.webp",
+    image: "/projects/f1-briefing-agent-home.webp",
     imageAlt:
-      "A generated briefing for the 2026 Singapore Grand Prix: round 17 at Marina Bay beside a red outline of the circuit, then the start of the briefing text.",
+      "The app's home page: the headline Race Weekend Intel, before the lights go out, beside a sample Monaco Grand Prix briefing with track, weather, championship lead, lap record, and the agent's tool trace.",
     github: "https://github.com/lawry98/f1-application",
     live: "https://f1-race-briefing.vercel.app",
     featured: true,
